@@ -27,11 +27,15 @@
       grid-template-areas:
         'a core b'
         'c core d';
-      grid-template-columns: minmax(max-content, 1fr) auto minmax(
-          max-content,
-          1fr
-        );
-      gap: calc(var(--spacing-block) * 9) calc(var(--spacing-inline) * 1.75);
+
+      // minmax(0, 1fr) keeps the side columns inside the container: labels
+      // wrap instead of pushing the right-hand nodes out of view.
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: calc(var(--spacing-block) * 7) var(--spacing-inline);
+    }
+
+    @container flow (width >= 700px) {
+      gap: calc(var(--spacing-block) * 9) calc(var(--spacing-inline) * 1.25);
     }
   }
 
@@ -77,6 +81,7 @@
     gap: calc(var(--spacing-block) / 1.5);
     align-items: center;
     justify-content: center;
+    min-width: 0;
     min-height: 56px;
     padding: var(--spacing-block) calc(var(--spacing-inline) / 2);
     font-family: var(--font-display);
@@ -88,14 +93,14 @@
     border: 1px solid rgb(255 255 255 / 8%);
     border-radius: var(--radius);
 
-    @container flow (width >= 520px) {
+    // Icon beside the label only when the diagram is wide enough for it.
+    @container flow (width >= 700px) {
       flex-direction: row;
       gap: calc(var(--spacing-inline) / 2);
       justify-content: flex-start;
       padding: var(--spacing-block) calc(var(--spacing-inline) * 0.75);
       font-size: var(--font-body-regular);
       text-align: left;
-      white-space: nowrap;
     }
 
     &--a {
