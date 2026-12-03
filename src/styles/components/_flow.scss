@@ -1,0 +1,190 @@
+@use '../utils/index' as *;
+
+.flow {
+  --flow-duration: 3.2s;
+
+  width: 100%;
+  container-name: flow;
+  container-type: inline-size;
+
+  &__grid {
+    // Read by flow.ts: "y" connects nodes above/below the core.
+    --flow-axis: y;
+
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      'a b'
+      'core core'
+      'c d';
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing-block) * 5) var(--spacing-inline);
+    align-items: center;
+
+    @container flow (width >= 520px) {
+      --flow-axis: x;
+
+      grid-template-areas:
+        'a core b'
+        'c core d';
+      grid-template-columns: minmax(max-content, 1fr) auto minmax(
+          max-content,
+          1fr
+        );
+      gap: calc(var(--spacing-block) * 9) calc(var(--spacing-inline) * 1.75);
+    }
+  }
+
+  &__lines {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  &__path {
+    fill: none;
+    stroke: var(--color-secondary);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+  }
+
+  &__pulse {
+    fill: none;
+    stroke: var(--color-secondary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 16 184;
+    stroke-dashoffset: 16;
+    animation: flow-pulse var(--flow-duration) cubic-bezier(0.45, 0, 0.55, 1)
+      infinite;
+  }
+
+  &__dot {
+    fill: var(--color-secondary);
+  }
+
+  &__node {
+    --color-vector: var(--color-secondary);
+
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing-block) / 1.5);
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: var(--spacing-block) calc(var(--spacing-inline) / 2);
+    font-family: var(--font-display);
+    font-size: var(--font-body-small);
+    font-weight: var(--font-bold);
+    line-height: 1.1;
+    text-align: center;
+    background-color: var(--color-grey-black);
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: var(--radius);
+
+    @container flow (width >= 520px) {
+      flex-direction: row;
+      gap: calc(var(--spacing-inline) / 2);
+      justify-content: flex-start;
+      padding: var(--spacing-block) calc(var(--spacing-inline) * 0.75);
+      font-size: var(--font-body-regular);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    &--a {
+      grid-area: a;
+    }
+
+    &--b {
+      grid-area: b;
+    }
+
+    &--c {
+      grid-area: c;
+    }
+
+    &--d {
+      grid-area: d;
+    }
+
+    &__icon {
+      display: flex;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__core {
+    position: relative;
+    z-index: 1;
+    grid-area: core;
+    justify-self: center;
+    padding: calc(var(--spacing-block) * 1.5) var(--spacing-inline);
+    font-family: var(--font-display);
+    font-size: var(--font-display-small);
+    font-weight: var(--font-bold);
+    line-height: 1;
+    color: var(--color-grey-black);
+    text-align: center;
+    white-space: nowrap;
+    background-color: var(--color-secondary);
+    border-radius: var(--radius);
+    animation: flow-core var(--flow-duration) ease-out infinite;
+
+    &::before {
+      position: absolute;
+      inset: -120%;
+      z-index: -1;
+      pointer-events: none;
+      content: '';
+      background: radial-gradient(
+        closest-side,
+        var(--color-secondary-48),
+        transparent
+      );
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__pulse {
+      display: none;
+    }
+
+    &__core {
+      animation: none;
+    }
+  }
+}
+
+// The pulse runs along a path normalised to pathLength="100".
+@keyframes flow-pulse {
+  0% {
+    stroke-dashoffset: 16;
+  }
+
+  70%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+// A ring expands from the core when the pulses arrive.
+@keyframes flow-core {
+  0%,
+  62% {
+    box-shadow: 0 0 0 0 var(--color-secondary-48);
+  }
+
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}

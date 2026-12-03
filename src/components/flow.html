@@ -1,0 +1,39 @@
+<div class="flow" data-flow>
+  <div class="flow__grid">
+    <svg class="flow__lines" aria-hidden="true">
+      <defs>
+        <filter id="flow-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="flow__node flow__node--a" data-flow-node>
+      <span class="flow__node__icon">{{> browser}}</span>
+      <span class="flow__node__label">Sito Istituzionale</span>
+    </div>
+
+    <div class="flow__node flow__node--b" data-flow-node>
+      <span class="flow__node__icon">{{> target}}</span>
+      <span class="flow__node__label">Landing Page</span>
+    </div>
+
+    <div class="flow__core" data-flow-core>
+      <span class="flow__core__label">La tua attività</span>
+    </div>
+
+    <div class="flow__node flow__node--c" data-flow-node>
+      <span class="flow__node__icon">{{> cart}}</span>
+      <span class="flow__node__label">Ecommerce</span>
+    </div>
+
+    <div class="flow__node flow__node--d" data-flow-node>
+      <span class="flow__node__icon">{{> app}}</span>
+      <span class="flow__node__label">Mini App</span>
+    </div>
+  </div>
+</div>

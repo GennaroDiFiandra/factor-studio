@@ -8,33 +8,51 @@
   &__container {
     @extend %container;
 
-    padding-block: calc(var(--spacing-block) * 8)
-      calc(var(--spacing-block) * 12);
+    padding-block: calc(var(--spacing-block) * 6)
+      calc(var(--spacing-block) * 14);
     container-name: promise;
     container-type: inline-size;
   }
 
   &__wrapper {
-    @extend %wrapper;
+    display: grid;
+    gap: calc(var(--spacing-block) * 5);
+    align-items: center;
+
+    @container promise (width >= #{$l}) {
+      grid-template-columns: 5fr 7fr;
+      gap: calc(var(--spacing-inline) * 2);
+    }
   }
 
   &__headline {
     display: flex;
     flex-direction: column;
-    margin-top: 0;
-    font-size: var(--font-display-large);
+    margin: 0;
+    font-size: var(--font-display-small);
     text-align: center;
+
+    @container promise (width >= #{$l}) {
+      text-align: left;
+    }
 
     &__line {
       &--highlight {
-        font-size: var(--font-display-extra-large);
-        line-height: 1;
+        font-size: var(--font-display-large);
+        line-height: 1.05;
         color: var(--color-secondary);
 
-        @container promise (width >= #{$xl}) {
-          font-size: var(--font-display-big);
+        // Keeps "Senza Frustrazioni" on one line beside the diagram.
+        @container promise (width >= #{$l}) {
+          font-size: min(var(--font-display-large), 4.2cqi);
         }
       }
     }
+  }
+
+  &__visual {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
   }
 }
