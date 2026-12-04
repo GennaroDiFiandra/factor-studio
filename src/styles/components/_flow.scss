@@ -91,7 +91,6 @@
     text-align: center;
     background-color: var(--color-grey-black);
     border: 1px solid rgb(255 255 255 / 8%);
-    border-radius: var(--radius);
 
     // Icon beside the label only when the diagram is wide enough for it.
     @container flow (width >= 700px) {
@@ -141,7 +140,6 @@
     text-align: center;
     white-space: nowrap;
     background-color: var(--color-secondary);
-    border-radius: var(--radius);
     animation: flow-core var(--flow-duration) ease-out infinite;
 
     &::before {
