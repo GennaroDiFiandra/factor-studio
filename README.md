@@ -19,7 +19,7 @@ Landing page di Gennaro Di Fiandra, sviluppatore web full-stack con 16 anni di e
 **Backend**
 
 - Cloudflare Pages Functions per la gestione del form di contatto
-- Resend per l'invio email transazionali
+- Resend per l'invio delle email transazionali
 
 **Deploy**
 
